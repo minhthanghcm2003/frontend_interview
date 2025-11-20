@@ -11,11 +11,11 @@ import { revenueData } from '../../data/data'
 
 export default function RevenueChart() {
   return (
-    <div className='bg-white rounded-lg border border-gray-200 p-4 sm:p-6 shadow-sm'>
-      <h3 className='text-base sm:text-lg font-semibold text-gray-900 mb-4'>
-        5-Year Revenue (Billion VND)
+    <div className='bg-white rounded-lg border border-gray-200 p-3 sm:p-4 lg:p-6 shadow-sm'>
+      <h3 className='text-sm sm:text-base lg:text-lg font-semibold text-gray-900 mb-3 sm:mb-4'>
+        Doanh thu 5 năm (Tỷ VNĐ)
       </h3>
-      <ResponsiveContainer width='100%' height={300}>
+      <ResponsiveContainer width='100%' height={250}>
         <LineChart data={revenueData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           <CartesianGrid strokeDasharray='3 3' stroke='#e5e7eb' />
           <Line
@@ -39,7 +39,7 @@ export default function RevenueChart() {
               borderRadius: '8px',
               fontSize: '12px',
             }}
-            formatter={(value: number) => [`${value} billion VNĐ`, 'Revenue']}
+            formatter={(value: number) => [`${value} tỷ VNĐ`, 'Doanh thu']}
           />
         </LineChart>
       </ResponsiveContainer>

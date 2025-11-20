@@ -17,8 +17,7 @@ export default function MainContent() {
   //clone các task dùng để cập nhật
   const [editTask, setEditTask] = useState<Task | null>(null)
   const [mode, setMode] = useState<'create' | 'edit'>('create')
-  //state này dùng để re-trigger form create và edit
-  const [modalKey, setModalKey] = useState(0)
+
   //state tìm kiếm và lọc
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<TaskStatus | 'all'>('all')
@@ -26,7 +25,6 @@ export default function MainContent() {
   const handleOpenCreateModal = () => {
     setEditTask(null)
     setMode('create')
-    setModalKey((prev) => prev + 1) //dùng để trigger Modal re-mount
     setIsModalOpen(true)
   }
 
@@ -131,21 +129,21 @@ export default function MainContent() {
 
       {/* Layout chia 6 với task và 4 với dashboard */}
       <section className='flex flex-col xl:flex-row gap-6'>
-        {/* BoardPane - Full width on mobile/tablet, 60% on xl screens */}
         <div className='w-full xl:flex-6'>
           <BoardPane tasks={filteredTasks} onEdit={handleOpenEditTask} onDragEnd={handleDragEnd} />
         </div>
 
-        {/* Dashboard Analytics Panel - Chỉ hiện trên desktop */}
-        <div className='hidden xl:block xl:flex-4'>
+        <div className='xl:block xl:flex-4'>
           <DashboardPanel tasks={tasks} />
         </div>
       </section>
 
       {/* Company Analytics Charts - Hiển thị dưới BoardPane */}
       <section className='space-y-4 sm:space-y-6'>
-        <h2 className='text-xl sm:text-2xl font-bold text-gray-900'>Company Analytics</h2>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6'>
+        <h2 className='text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 px-1'>
+          Company Analytics
+        </h2>
+        <div className='grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6'>
           <RevenueChart />
           <EmployeeChart />
         </div>
@@ -153,7 +151,6 @@ export default function MainContent() {
 
       {/* Task Modal */}
       <TaskModal
-        key={mode === 'edit' ? editTask?.id : `create-${modalKey}`}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         onDelete={handleDeleteTask}

@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# 🚀 Front-End Interview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Front-End Interview: Xây dựng website ReactJS về Quản lý dánh sách công việc (Task). Giao diện được tham khảo từ Github Issues.
 
-Currently, two official plugins are available:
+## 🌟 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ✔️ Thêm, xóa, cập nhật các Task
+- ✔️ Lọc Task theo trạng thái
+- ✔️ Tìm kiếm Task
+- ✔️ Có Dashboard theo dõi tiến trình
+- ✔️ Thêm các subTask bên trong Task
+- ✔️ Có thể kéo thả qua lại giữa các column
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Frontend:** ReactJS, TypeScript, Vite
+- **UI/Styling:** TailwindCSS
+- **State Management:** React State
+- **Drag & Drop:** @hello-pangea/dnd
+- **Tooling:** ESLint, Prettier
 
-Note: This will impact Vite dev & build performances.
+## 💻 Describe
 
-## Expanding the ESLint configuration
+- Mọi logic xử lý nằm chủ yếu ở component "MainContent.tsx" và các hàm sẽ được truyền tuần tự từ cha -> con thông qua props
+- Trong TaskModal sẽ có thêm xử lý addSubTask ngay tại bên trong component
+- "Thêm" và "Cập nhật" sẽ dùng chung TaskModal thông qua state mode nếu là edit thì sẽ render thêm fill form
+- Việc mở TaskModal khi cập nhật sử dụng hàm handleOpenEditTask và xuống từng component con vì form này mở khi bấm vào TaskCard
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📑 Documents
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **https://www.reddit.com/r/react/comments/1oifd5o/calling_setstate_synchronously_within_an_effect/**
+  -- Trong lúc làm phần cập nhật Task thì em có sử dụng useEffect để khi mở TaskModal thì đổ lại thông tin của Task nhưng khi em thực hiện phần setState bên trong thì gặp lỗi calling_setstate_synchronously_within_an_effect nên đây là nguồn tham khảo để fix vấn đề này là bỏ hẳn useEffect và clone state task và truyền vào lại task modal xong chỉ cần cho điều kiện nếu là edit thì lấy value của task đổ vào
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+============Link tham khảo component Drag and Drop của thư viện kéo thả hello-pangea/dnd============
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **https://github.com/hello-pangea/dnd/blob/main/docs/api/droppable.md#children-function**
+- **https://github.com/hello-pangea/dnd/blob/main/docs/api/draggable.md#children-function**
+  -- Tài liệu hướng dẫn về cách triển khai 2 component quan trọng để có thể tiến hành kéo thả của thư viện bao gồm các method và element cần thiết để hoạt động
+- **https://dnd.hellopangea.com/iframe.html?id=examples-board--simple&viewMode=story**
+  -- Giao diện tham khảo kéo thả

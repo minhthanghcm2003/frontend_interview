@@ -3,11 +3,11 @@ import { employeeData } from '../../data/data'
 
 export default function EmployeeChart() {
   return (
-    <div className='bg-white rounded-lg border border-gray-200 p-4 sm:p-6 shadow-sm'>
-      <h3 className='text-base sm:text-lg font-semibold text-gray-900 mb-4'>
-        Employee count 24 months
+    <div className='bg-white rounded-lg border border-gray-200 p-3 sm:p-4 lg:p-6 shadow-sm'>
+      <h3 className='text-sm sm:text-base lg:text-lg font-semibold text-gray-900 mb-3 sm:mb-4'>
+        Số lượng nhân viên 24 tháng
       </h3>
-      <ResponsiveContainer width='100%' height={300}>
+      <ResponsiveContainer width='100%' height={250}>
         <BarChart data={employeeData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           <CartesianGrid strokeDasharray='3 3' stroke='#e5e7eb' />
           <XAxis 
@@ -30,7 +30,7 @@ export default function EmployeeChart() {
               borderRadius: '8px',
               fontSize: '12px'
             }}
-            formatter={(value: number) => [`${value} people`, 'Employee']}
+            formatter={(value: number) => [`${value} người`, 'Nhân viên']}
           />
           <Bar 
             dataKey='employees' 
