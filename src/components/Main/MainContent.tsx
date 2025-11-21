@@ -149,8 +149,9 @@ export default function MainContent() {
         </div>
       </section>
 
-      {/* Task Modal */}
+      {/* Task Modal - key prop để force re-mount khi task thay đổi */}
       <TaskModal
+        key={mode === 'edit' ? editTask?.id : 'create'}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         onDelete={handleDeleteTask}

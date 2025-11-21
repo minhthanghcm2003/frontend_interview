@@ -21,6 +21,8 @@ export default function TaskModal({
   task,
 }: TaskModalProps) {
   //Tạo 1 state formData chứa các giá trị của form
+  //Khi mode = 'edit' và có task thì đổ dữ liệu vào, còn lại để giá trị mặc định
+  console.log(task)
   const [formData, setFormData] = useState({
     title: task?.title || '',
     description: task?.description || '',
@@ -63,7 +65,7 @@ export default function TaskModal({
             subTasks: formData.subTasks,
           }
     //Lấy từ props truyền vào cụ thể là handleAddTask(submittedTask)
-    //submittedTask gồm các trường ở trên 
+    //submittedTask gồm các trường ở trên
     onSubmit(submittedTask)
   }
 
@@ -190,7 +192,9 @@ export default function TaskModal({
                 <label className='block text-sm font-medium text-gray-700 mb-1'>Status</label>
                 <select
                   value={formData.status}
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value as TaskStatus })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, status: e.target.value as TaskStatus })
+                  }
                   className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500'
                 >
                   <option value='todo'>To Do</option>
@@ -212,7 +216,7 @@ export default function TaskModal({
 
             <div className='mb-6'>
               <label className='block text-sm font-medium text-gray-700 mb-2'>Sub Tasks</label>
-              
+
               {/* List subtasks chỉ render khi có subTasks được thêm vào*/}
               {formData.subTasks.length > 0 && (
                 <div className='mb-3 space-y-2'>

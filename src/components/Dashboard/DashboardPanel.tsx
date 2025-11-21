@@ -73,9 +73,8 @@ export default function DashboardPanel({ tasks }: DashboardPanelProps) {
         </div>
       </div>
 
-
       {/* Completion Rate Card */}
-      <div className='bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200 p-4 shadow-sm'>
+      <div className='bg-linear-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200 p-4 shadow-sm'>
         <h3 className='text-lg font-semibold text-gray-900 mb-2'>Completion Rate</h3>
         <div className='flex items-center justify-center'>
           <div className='relative w-32 h-32'>
@@ -91,6 +90,7 @@ export default function DashboardPanel({ tasks }: DashboardPanelProps) {
                 strokeDasharray={`${2 * Math.PI * 56}`}
                 strokeDashoffset={`${2 * Math.PI * 56 * (1 - completionRate / 100)}`}
                 strokeLinecap='round'
+                className='transition-all duration-700 ease-out'
               />
             </svg>
             <div className='absolute inset-0 flex items-center justify-center'>
